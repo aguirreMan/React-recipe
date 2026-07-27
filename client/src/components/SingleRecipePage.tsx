@@ -16,7 +16,6 @@ export default function SingleRecipePage() {
   const navigate = useNavigate()
 
   const querySearched = searchParams.get('query') || ''
-  const pageNumber = searchParams.get('page') || '1'
   const ifCategory = searchParams.get('isCategory') || ''
 
   const [instructionsToggle, setInstructionToggle] = useState(false)
@@ -37,7 +36,7 @@ export default function SingleRecipePage() {
   }
 
   function handleGoBack() {
-    navigate(`/recipes?query=${querySearched}&page=${pageNumber}&isCategory=${ifCategory}`)
+    navigate(`/recipes?query=${querySearched}&isCategory=${ifCategory}`)
   }
 
   function toggleRestofInstructions(instructionSteps: SpoonacularInstructions[], isToggled: boolean) {

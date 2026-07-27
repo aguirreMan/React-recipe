@@ -1,32 +1,22 @@
-import { useState, useEffect } from 'react'
+//import { useState, useEffect } from 'react'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { fetchRecipes } from '../utils/types/fetchRecipes'
-import { SpoonacularResultsComplexSearch, FetchRecipesParams } from '../utils/types/types'
+import { FetchRecipesParams } from '../utils/types/types'
 
-export function useFetchRecipes({ query, page, random }: FetchRecipesParams) {
-  const [recipes, setRecipes] = useState<SpoonacularResultsComplexSearch[]>([])
-  const [totalResults, setTotalResults] = useState(0)
-   const [isLoading, setIsLoading] = useState(false)
+export function useFetchRecipes({ query, random }: FetchRecipesParams) {
+  const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage, error } = useInfiniteQuery({
+    queryKey: ['recipes', query, random],
+    queryFn: ({ pageParam = 1, signal }) => fetchRecipes(query, pageParam, random, signal),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, allPages) => {
+      const loadedRecipes = allPages.reduce((total, page) => total + (page.results?.length ?? 0), 0)
+      return loadedRecipes < lastPage.totalResults ? allPages.length + 1 : undefined
+    },
+    enabled: !!query || random,
+  })
 
-  useEffect(() => {
-    if (!query && !random) return
-    const controller = new AbortController()
-    setIsLoading(true)
+  const recipes = data?.pages.flatMap(page => page.results) ?? []
+  const totalResults = data?.pages[0]?.totalResults ?? 0
 
-    fetchRecipes(query, page, random, controller.signal)
-      .then(response => {
-        setTotalResults(response.totalResults)
-        setRecipes(prev => page === 1 ? response.results : [...prev, ...response.results])
-    })
-      .catch((error) => {
-        if (error?.name === 'AbortError') return
-        setRecipes([])
-        setTotalResults(0)
-      })
-      .finally(() => {
-        setIsLoading(false)
-      })
-
-    return () => controller.abort()
-  }, [query, page, random])
-  return { recipes, totalResults, isLoading }
+  return { recipes, totalResults, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage, error }
 }

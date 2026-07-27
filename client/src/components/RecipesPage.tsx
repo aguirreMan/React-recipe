@@ -13,48 +13,41 @@ export default function RecipesPage() {
 
   // URL-driven state
   const searchQuery = searchParams.get('query') || ''
-  const page = parseInt(searchParams.get('page') || '1', 10)
   const isRandom = searchParams.get('isCategory') === 'true'
 
   const [showCategories, setShowCategories] = useState(true)
   const hasSearched = searchQuery.length > 3
 
-  const { recipes, totalResults, isLoading } = useFetchRecipes({
+  const { recipes,isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useFetchRecipes({
     query: searchQuery,
-    page,
     random: isRandom
     })
 
   // Navigate to single recipe
   function navigateRecipes(recipe: SpoonacularResultsComplexSearch) {
     navigate(
-      `/recipes/${recipe.id}?query=${encodeURIComponent(searchQuery)}&page=${page}&isCategory=${isRandom}`,
+      `/recipes/${recipe.id}?query=${encodeURIComponent(searchQuery)}&isCategory=${isRandom}`,
       { state: { recipe } }
     )
   }
 
   function handleCategoryClick(categoryTitle: string) {
-    navigate(`/recipes?query=${encodeURIComponent(categoryTitle)}&page=1&isCategory=true`)
+    navigate(`/recipes?query=${encodeURIComponent(categoryTitle)}&isCategory=true`)
   }
 
   function loadMoreRecipes() {
-    navigate(`/recipes?query=${encodeURIComponent(searchQuery)}&page=${page + 1}&isCategory=${isRandom}`)
+    fetchNextPage()
   }
 
   function toggleCategories() {
     setShowCategories(prev => !prev)
   }
 
-  if (isLoading && page === 1) {
-    return <Loading />
-  }
-
-  const canPaginate = isRandom ? recipes.length < 60 : recipes.length < totalResults
   return (
     <div>
       {!hasSearched ? (
         <div className='relative flex justify-center group pt-6'></div>
-      ) : isLoading && page === 1 ? (
+      ) : isLoading ? (
         <Loading message={`preparing your ${searchQuery} recipes`} />
       ) : (
         <div className='px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto'>
@@ -70,9 +63,13 @@ export default function RecipesPage() {
           </div>
           {/* Pagination buttons */}
           <div className='flex justify-center mt-4'>
-            {!isLoading && canPaginate && (
-              <Button onClick={loadMoreRecipes} disabled={isLoading}>
-                {isRandom ? 'Load more Random Recipes!' : 'Load more recipes!'}
+            {hasNextPage && (
+              <Button onClick={loadMoreRecipes} disabled={isFetchingNextPage}>
+                {isFetchingNextPage
+                  ? 'Loading more...'
+                  : isRandom
+                  ? 'Load more Random Recipes!'
+                  : 'Load more recipes!'}
               </Button>
             )}
           </div>

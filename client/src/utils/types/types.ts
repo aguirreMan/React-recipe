@@ -15,7 +15,6 @@ export interface ComplexSearchResponse {
 
 export interface FetchRecipesParams {
   query: string
-  page: number
   random: boolean
 }
 
