@@ -13,12 +13,14 @@ export default function useScaleServings(
     if (initialServings && initialServings > 0) {
       setServingsSize(initialServings)
     }
-  },[initialServings])
+  }, [initialServings])
 
-    const scaleIngredients = useMemo(() => {
-      if (!initialIngredients?.length || initialServings <= 0) {
-        return initialIngredients || []
-      }
+
+  const scaleIngredients = useMemo(() => {
+    console.log(servingsSize, initialServings, initialIngredients ,'rendered times')
+    if (!initialIngredients?.length || initialServings <= 0) {
+      return initialIngredients || []
+    }
 
       const scaleFormula = servingsSize / initialServings
 
@@ -55,6 +57,7 @@ export default function useScaleServings(
       return result
 
     }, [servingsSize, initialServings, initialIngredients])
+
 
     function incrementServings() {
       setServingsSize(prev => prev + 1)

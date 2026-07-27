@@ -24,8 +24,10 @@ export default function SingleRecipePage() {
     useScaleServings(recipeData?.servings || 0, recipeData?.extendedIngredients || [])
 
   if (loading) return <Loading message='fetching recipe' />
-  if (error) return <div>Error: {error}</div>
-  if (!recipeData) return <div>No recipe found with this id</div>
+  if (error) {
+    return <div>Error: {error.message}</div>
+  }
+  if (!recipeData) return <div className='flex justify-center items-center h-screen'>No recipe found with this id</div>
 
   function toggleUnitSystem(newUnit: 'us' | 'metric') {
     setCurrentUnit(newUnit)
