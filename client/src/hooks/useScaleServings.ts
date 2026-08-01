@@ -1,11 +1,8 @@
-import { useState, useMemo, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { ExtendedIngredients } from '../utils/types/types'
 import formatAmounts from '../utils/types/formatAmounts'
 
-export default function useScaleServings(
-  initialServings: number,
-  initialIngredients: ExtendedIngredients[]
-) {
+export default function useScaleServings(initialServings: number, initialIngredients: ExtendedIngredients[]) {
 
   const [servingsSize, setServingsSize] = useState(() => initialServings)
 
@@ -17,7 +14,6 @@ export default function useScaleServings(
 
 
   const scaleIngredients = useMemo(() => {
-    console.log(servingsSize, initialServings, initialIngredients ,'rendered times')
     if (!initialIngredients?.length || initialServings <= 0) {
       return initialIngredients || []
     }

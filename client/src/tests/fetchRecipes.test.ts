@@ -86,6 +86,4 @@ describe('fetch recipes', () => {
       { signal: controller.signal }
     )
   })
-
-
 })

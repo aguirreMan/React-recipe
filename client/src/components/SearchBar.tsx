@@ -6,13 +6,13 @@ export default function SearchBar() {
 
   const inputRef = useRef<HTMLInputElement>(null)
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault()
     const query = inputRef.current?.value.trim().toLowerCase() || ''
     if (query.length >= 3) navigation(`/recipes?query=${encodeURIComponent(query)}&page=1&isCategory=false`)
   }
 
-  console.log('query is rendering', inputRef.current?.value)
+  //console.log('query is rendering', inputRef.current?.value)
 
   return (
     <form onSubmit={handleSubmit} className='w-full'>
