@@ -12,8 +12,6 @@ export default function SearchBar() {
     if (query.length >= 3) navigation(`/recipes?query=${encodeURIComponent(query)}&page=1&isCategory=false`)
   }
 
-  //console.log('query is rendering', inputRef.current?.value)
-
   return (
     <form onSubmit={handleSubmit} className='w-full'>
       <section className='flex justify-center flex-col items-center w-full px-4'>

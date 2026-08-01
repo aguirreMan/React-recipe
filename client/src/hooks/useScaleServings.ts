@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from 'react'
 import { ExtendedIngredients } from '../utils/types/types'
 import formatAmounts from '../utils/types/formatAmounts'
 
-export default function useScaleServings(initialServings: number, initialIngredients: ExtendedIngredients[]) {
+export function useScaleServings(initialServings: number, initialIngredients: ExtendedIngredients[]) {
 
   const [servingsSize, setServingsSize] = useState(() => initialServings)
 

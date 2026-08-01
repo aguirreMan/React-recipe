@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { fetchRecipeData } from '../utils/types/fetchRecipeData'
 
-export default function useFetchRecipeData(recipeId: string | undefined) {
+export function useFetchRecipeData(recipeId: string | undefined) {
   const { data, isLoading, error } = useQuery({
     queryKey: ['recipe-data', recipeId],
     queryFn: ({ signal }) => fetchRecipeData(recipeId!, signal),
