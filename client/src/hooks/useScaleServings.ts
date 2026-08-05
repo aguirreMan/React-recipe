@@ -3,7 +3,6 @@ import { ExtendedIngredients } from '../utils/types/types'
 import formatAmounts from '../utils/types/formatAmounts'
 
 export function useScaleServings(initialServings: number, initialIngredients: ExtendedIngredients[]) {
-
   const [servingsSize, setServingsSize] = useState(() => initialServings)
 
   useEffect(() => {
@@ -11,7 +10,6 @@ export function useScaleServings(initialServings: number, initialIngredients: Ex
       setServingsSize(initialServings)
     }
   }, [initialServings])
-
 
   const scaleIngredients = useMemo(() => {
     if (!initialIngredients?.length || initialServings <= 0) {
@@ -66,6 +64,7 @@ export function useScaleServings(initialServings: number, initialIngredients: Ex
     function resetServings() {
       setServingsSize(initialServings)
     }
+
     return {
       servingsSize,
       scaleIngredients,
