@@ -1,4 +1,3 @@
-//import { useState, useEffect } from 'react'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { fetchRecipes } from '../utils/types/fetchRecipes'
 import { FetchRecipesParams } from '../utils/types/types'
