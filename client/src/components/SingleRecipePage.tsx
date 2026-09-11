@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useParams, useSearchParams, useNavigate } from 'react-router'
-import { useFetchRecipeData } from '../hooks/useFetchRecipeData'
-import { useScaleServings } from '../hooks/useScaleServings'
+import { useFetchRecipeData } from '@/hooks/useFetchRecipeData'
+import { useScaleServings } from '@/hooks/useScaleServings'
 import Loading from './Loading'
 import UnitToggle from './UnitToggle'
 import Button from './Button'
-import { SpoonacularInstructions } from '../utils/types/types'
+import type { SpoonacularInstructions } from '@/utils/types/types'
 
 export default function SingleRecipePage() {
   const { recipeId } = useParams<{ recipeId: string }>()
@@ -27,34 +27,26 @@ export default function SingleRecipePage() {
   if (error) {
     return <div>Error: {error.message}</div>
   }
-  if (!recipeData) return <div className='flex justify-center items-center h-screen'>No recipe found with this id</div>
+  if (!recipeData) return <div className='flex justify-center items-center h-screen'>The information for this recipe is currently unavailable</div>
 
   function toggleUnitSystem(newUnit: 'us' | 'metric') {
     setCurrentUnit(newUnit)
-  }
-
-  function toggleInstructions() {
-    setInstructionToggle(prev => !prev)
   }
 
   function handleGoBack() {
     navigate(`/recipes?query=${querySearched}&isCategory=${ifCategory}`)
   }
 
-  function toggleRestofInstructions(instructionSteps: SpoonacularInstructions[], isToggled: boolean) {
-    if (!instructionSteps?.length) return []
-    const defaultNumberOfStepsToRender = 4
-    if (isToggled) return instructionSteps
-    return instructionSteps.slice(0, defaultNumberOfStepsToRender)
+
+  const defaultNumberOfInstructionsToShow = 4
+
+  function getInstructionsToDisplay(instructionSteps: SpoonacularInstructions[], isToggled: boolean) {
+    return isToggled ? instructionSteps : instructionSteps.slice(0, defaultNumberOfInstructionsToShow)
   }
 
-  function calculateInstructionDifference(totalSteps: number) {
-    const defaultNumberOfStepsToRender = 4
-    if (totalSteps <= defaultNumberOfStepsToRender) return 0
-    return totalSteps - defaultNumberOfStepsToRender
-  }
+  const instructionsToDisplay = getInstructionsToDisplay(recipeData.instructions, instructionsToggle)
 
-  const instructionsToDisplay = toggleRestofInstructions(recipeData.instructions, instructionsToggle)
+  const remainingInstructions = recipeData.instructions.length - defaultNumberOfInstructionsToShow
 
   return (
     <div className='relative max-w-5xl mx-auto px-4 pt-16'>
@@ -115,10 +107,10 @@ export default function SingleRecipePage() {
           </p>
         ))}
 
-        {recipeData.instructions.length > 4 && (
+        {remainingInstructions > 0 && (
           <div className='pt-2 flex justify-center'>
-            <Button onClick={toggleInstructions}>
-              {instructionsToggle ? 'Hide Instructions' : `Show ${calculateInstructionDifference(recipeData!.instructions.length)} more steps`}
+            <Button onClick={() => setInstructionToggle(prev => !prev)}>
+              {instructionsToggle ? 'Hide Instructions' : `Show ${remainingInstructions} more steps`}
             </Button>
           </div>
         )}
