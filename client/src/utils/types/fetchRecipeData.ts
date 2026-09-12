@@ -1,4 +1,4 @@
-import { RecipeDetails } from './types'
+import type { RecipeDetails } from './types'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 
@@ -12,9 +12,9 @@ export async function fetchRecipeData(recipeId: string, signal?: AbortSignal): P
     throw new Error('Recipe id must be a number')
   }
   const apiEndpoint = `${API_URL}/spoonacularInstructions/recipes/${numberId}/instructions`
-  const apiResponse = await fetch(apiEndpoint, {signal})
+  const apiResponse = await fetch(apiEndpoint, { signal })
   if (!apiResponse.ok) {
-    const errorData:{ error: string } = await apiResponse.json()
+    const errorData: { error: string } = await apiResponse.json()
     throw new Error(`server error: ${errorData.error}`)
   }
   const recipeData: RecipeDetails = await apiResponse.json()

@@ -1,11 +1,11 @@
 import CategoryCard from './CategoryCard'
 //Image imports
-import breakfastImage from '../assets/images/breakfast.jpg'
-import lunchImage from '../assets/images/lunch.jpg'
-import seafoodImage from '../assets/images/seafood.jpg'
-import veganImage from '../assets/images/vegan.jpg'
-import dinnerImage from '../assets/images/dinner.jpg'
-import dessertsImage from '../assets/images/desserts.jpg'
+import breakfastImage from '@/assets/images/breakfast.jpg'
+import lunchImage from '@/assets/images/lunch.jpg'
+import seafoodImage from '@/assets/images/seafood.jpg'
+import veganImage from '@/assets/images/vegan.jpg'
+import dinnerImage from '@/assets/images/dinner.jpg'
+import dessertsImage from '@/assets/images/desserts.jpg'
 
 interface Category {
   title: string,

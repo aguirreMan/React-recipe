@@ -1,6 +1,6 @@
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { fetchRecipes } from '../utils/types/fetchRecipes'
-import { FetchRecipesParams } from '../utils/types/types'
+import { fetchRecipes } from '@/utils/types/fetchRecipes'
+import type { FetchRecipesParams } from '@/utils/types/types'
 
 export function useFetchRecipes({ query, random }: FetchRecipesParams) {
   const { data, isLoading, isFetchingNextPage, hasNextPage, fetchNextPage, error } = useInfiniteQuery({

@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react'
-import { ExtendedIngredients } from '../utils/types/types'
-import formatAmounts from '../utils/types/formatAmounts'
+import type { ExtendedIngredients } from '@/utils/types/types'
+import formatAmounts from '@/utils/types/formatAmounts'
 
 export function useScaleServings(initialServings: number, initialIngredients: ExtendedIngredients[]) {
   const [servingsSize, setServingsSize] = useState(() => initialServings)
@@ -16,60 +16,60 @@ export function useScaleServings(initialServings: number, initialIngredients: Ex
       return initialIngredients || []
     }
 
-      const scaleFormula = servingsSize / initialServings
+    const scaleFormula = servingsSize / initialServings
 
-      const result = initialIngredients.map(ingredient => {
-        if (!ingredient.measures?.us?.amount || !ingredient.measures?.metric?.amount) {
-          return ingredient
-        }
+    const result = initialIngredients.map(ingredient => {
+      if (!ingredient.measures?.us?.amount || !ingredient.measures?.metric?.amount) {
+        return ingredient
+      }
 
-        const scaledAmountUS = ingredient.measures.us.amount * scaleFormula
-        const scaledAmountMetric = ingredient.measures.metric.amount * scaleFormula
+      const scaledAmountUS = ingredient.measures.us.amount * scaleFormula
+      const scaledAmountMetric = ingredient.measures.metric.amount * scaleFormula
 
-        return {
-          ...ingredient,
-          measures: {
-            us: {
-              ...ingredient.measures.us,
-              amount: scaledAmountUS
-            },
-            metric: {
-              ...ingredient.measures.metric,
-              amount: scaledAmountMetric
-            }
+      return {
+        ...ingredient,
+        measures: {
+          us: {
+            ...ingredient.measures.us,
+            amount: scaledAmountUS
           },
-          formattedMeasures: {
-            us: `${formatAmounts(scaledAmountUS)}
+          metric: {
+            ...ingredient.measures.metric,
+            amount: scaledAmountMetric
+          }
+        },
+        formattedMeasures: {
+          us: `${formatAmounts(scaledAmountUS)}
             ${ingredient.measures.us.unitShort ||
             ingredient.measures.us.unitLong}`,
-            metric: `${formatAmounts(scaledAmountMetric)}
+          metric: `${formatAmounts(scaledAmountMetric)}
             ${ingredient.measures.metric.unitShort ||
             ingredient.measures.metric.unitLong}`
-          }
         }
-      })
-      return result
+      }
+    })
+    return result
 
-    }, [servingsSize, initialServings, initialIngredients])
+  }, [servingsSize, initialServings, initialIngredients])
 
 
-    function incrementServings() {
-      setServingsSize(prev => prev + 1)
-    }
+  function incrementServings() {
+    setServingsSize(prev => prev + 1)
+  }
 
-    function decrementServings() {
-      setServingsSize(prev => Math.max(prev - 1, initialServings))
-    }
+  function decrementServings() {
+    setServingsSize(prev => Math.max(prev - 1, initialServings))
+  }
 
-    function resetServings() {
-      setServingsSize(initialServings)
-    }
+  function resetServings() {
+    setServingsSize(initialServings)
+  }
 
-    return {
-      servingsSize,
-      scaleIngredients,
-      incrementServings,
-      decrementServings,
-      resetServings
-    }
+  return {
+    servingsSize,
+    scaleIngredients,
+    incrementServings,
+    decrementServings,
+    resetServings
+  }
 }

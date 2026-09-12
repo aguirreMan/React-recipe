@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { useSearchParams, useNavigate } from 'react-router'
 import Categories from './Categories'
-import { useFetchRecipes } from '../hooks/useFetchRecipes'
+import { useFetchRecipes } from '@/hooks/useFetchRecipes'
 import SpoonacularRecipes from './SpoonacularRecipes'
 import Loading from './Loading'
-import { SpoonacularResultsComplexSearch } from '../utils/types/types'
-import Button from './Button'
+import type { SpoonacularResultsComplexSearch } from '@/utils/types/types'
+import { Button } from './Button'
 
 export default function RecipesPage() {
   const navigate = useNavigate()
@@ -18,10 +18,10 @@ export default function RecipesPage() {
   const [showCategories, setShowCategories] = useState(true)
   const hasSearched = searchQuery.length > 3
 
-  const { recipes,isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useFetchRecipes({
+  const { recipes, isLoading, hasNextPage, isFetchingNextPage, fetchNextPage } = useFetchRecipes({
     query: searchQuery,
     random: isRandom
-    })
+  })
 
   // Navigate to single recipe
   function navigateRecipes(recipe: SpoonacularResultsComplexSearch) {
@@ -68,8 +68,8 @@ export default function RecipesPage() {
                 {isFetchingNextPage
                   ? 'Loading more...'
                   : isRandom
-                  ? 'Load more Random Recipes!'
-                  : 'Load more recipes!'}
+                    ? 'Load more Random Recipes!'
+                    : 'Load more recipes!'}
               </Button>
             )}
           </div>

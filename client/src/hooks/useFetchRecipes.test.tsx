@@ -1,5 +1,5 @@
-import { useFetchRecipes } from './useFetchRecipes'
-import { fetchRecipes } from '../utils/types/fetchRecipes'
+import { useFetchRecipes } from '@/hooks/useFetchRecipes'
+import { fetchRecipes } from '@/utils/types/fetchRecipes'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { describe, test, vi, beforeEach, expect } from 'vitest'
 import { renderHook, waitFor } from '@testing-library/react'
@@ -28,11 +28,11 @@ describe('testing the overall functionality of the hook useFetchRecipes', () => 
       defaultOptions: {
         queries: {
           retry: false,
-           staleTime: 0
+          staleTime: 0
         },
       },
     })
-     vi.resetAllMocks()
+    vi.resetAllMocks()
   })
 
   const wrapper = ({ children }: { children: React.ReactNode }) => (

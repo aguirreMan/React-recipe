@@ -1,5 +1,5 @@
-import { useFetchRecipeData } from './useFetchRecipeData'
-import { fetchRecipeData } from '../utils/types/fetchRecipeData'
+import { useFetchRecipeData } from '@/hooks/useFetchRecipeData'
+import { fetchRecipeData } from '@/utils/types/fetchRecipeData'
 import { describe, beforeEach, test, expect, vi } from 'vitest'
 import { QueryClientProvider, QueryClient } from '@tanstack/react-query'
 import { renderHook, waitFor } from '@testing-library/react'
@@ -34,7 +34,7 @@ describe('useFetchRecipeData hook', () => {
       defaultOptions: {
         queries: {
           retry: false,
-           staleTime: 0
+          staleTime: 0
         },
       },
     })

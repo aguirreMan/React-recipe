@@ -1,7 +1,7 @@
 import { test, expect, describe } from 'vitest'
 import { renderHook, act } from '@testing-library/react'
-import { useScaleServings } from './useScaleServings'
-import type { ExtendedIngredients } from '../utils/types/types'
+import { useScaleServings } from '@/hooks/useScaleServings'
+import type { ExtendedIngredients } from '@/utils/types/types'
 
 interface IngredientsTestProps {
   servings: number

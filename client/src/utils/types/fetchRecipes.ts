@@ -1,4 +1,4 @@
-import { ComplexSearchResponse } from './types'
+import type { ComplexSearchResponse } from './types'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000'
 

@@ -1,4 +1,4 @@
-import BurgerLoader from '../assets/images/BurgerLoader.png'
+import BurgerLoader from '@/assets/images/BurgerLoader.png'
 
 interface loaderMessage {
     message?: string

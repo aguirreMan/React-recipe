@@ -4,7 +4,7 @@ import { useFetchRecipeData } from '@/hooks/useFetchRecipeData'
 import { useScaleServings } from '@/hooks/useScaleServings'
 import Loading from './Loading'
 import UnitToggle from './UnitToggle'
-import Button from './Button'
+import { Button } from './Button'
 import type { SpoonacularInstructions } from '@/utils/types/types'
 
 export default function SingleRecipePage() {
