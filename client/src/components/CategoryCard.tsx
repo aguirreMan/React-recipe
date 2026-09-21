@@ -1,8 +1,7 @@
 interface CategoryCardData {
   title: string,
   imageSrc: string,
-  onClick?: () => void,
-  className?: string
+  onClick?: () => void
 }
 
 export default function CategoryCard({ title, imageSrc, onClick }: CategoryCardData) {

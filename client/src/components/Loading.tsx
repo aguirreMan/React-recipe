@@ -1,10 +1,10 @@
 import BurgerLoader from '@/assets/images/BurgerLoader.png'
 
-interface loaderMessage {
+interface LoadingMessage {
     message?: string
 }
 
-export default function Loading({ message = 'loading' }: loaderMessage) {
+export default function Loading({ message = 'loading' }: LoadingMessage) {
     return (
         <div className='flex flex-col items-center justify-center min-h-[60vh]'>
             <img

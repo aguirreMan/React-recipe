@@ -29,14 +29,10 @@ export default function SingleRecipePage() {
   }
   if (!recipeData) return <div className='flex justify-center items-center h-screen'>The information for this recipe is currently unavailable</div>
 
-  function toggleUnitSystem(newUnit: 'us' | 'metric') {
-    setCurrentUnit(newUnit)
-  }
 
   function handleGoBack() {
     navigate(`/recipes?query=${querySearched}&isCategory=${ifCategory}`)
   }
-
 
   const defaultNumberOfInstructionsToShow = 4
 
@@ -56,7 +52,10 @@ export default function SingleRecipePage() {
 
       <div className='flex justify-between items-center mt-6'>
         <h1 className='text-center mt-6 text-3xl text-custom-header'>{recipeData.title}</h1>
-        <UnitToggle unit={currentUnit} onToggle={toggleUnitSystem} />
+        <UnitToggle
+          unit={currentUnit}
+          onToggle={setCurrentUnit}
+        />
       </div>
 
       <div className='mt-6 grid grid-cols-1 md:grid-cols-3 gap-8 items-start'>

@@ -14,6 +14,8 @@ export default function UnitToggle({ unit, onToggle }: UnitSystemToggle) {
 
       <button
         type='button'
+        role='switch'
+        aria-checked={isMetric}
         onClick={() => onToggle(isMetric ? 'us' : 'metric')}
         aria-label={`Switch to ${isMetric ? 'US' : 'metric'} units`}
         className={`relative w-12 h-6 rounded-full cursor-pointer transition-colors
